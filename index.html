@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DocBook – Doctor Appointment</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F2F7F6;--card:#fff;--ink:#12302F;--mute:#5B7573;--brand:#0E7C7B;--bi:#fff;--line:#D5E3E1;--slot:#FFF1D6;--ok:#1B7F4B;--bad:#B3321F;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0D1B1A;--card:#142827;--ink:#E6F2F0;--mute:#93B0AD;--brand:#3CC1BE;--bi:#06201F;--line:#244240;--slot:#3A3016;--ok:#58D28C;--bad:#FF8A78;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0D1B1A;--card:#142827;--ink:#E6F2F0;--mute:#93B0AD;--brand:#3CC1BE;--bi:#06201F;--line:#244240;--slot:#3A3016;--ok:#58D28C;--bad:#FF8A78;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:var(--bg);color:var(--ink);font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.45}
+#app{max-width:480px;margin:0 auto;padding:14px 16px 100px}
+h1,h2,h3{margin:0}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.top h2{font-size:1.25rem}
+.back{font:inherit;font-size:1.3rem;background:var(--card);border:1.5px solid var(--line);color:var(--ink);width:40px;height:40px;border-radius:12px;cursor:pointer}
+.mute{color:var(--mute);font-size:.92rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+.docrow{display:flex;gap:12px;align-items:center}
+.av{flex:none;width:52px;height:52px;border-radius:50%;background:var(--brand);color:var(--bi);display:grid;place-items:center;font-weight:800}
+.av.big{width:88px;height:88px;font-size:1.8rem;margin:0 auto 10px}
+.grow{flex:1;min-width:0}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.btn{font:inherit;font-weight:600;background:var(--brand);color:var(--bi);border:0;border-radius:12px;padding:11px 16px;cursor:pointer}
+.btn.full{width:100%;padding:14px;font-size:1.02rem}
+.btn.sm{padding:7px 14px}
+.btn.ghost{background:transparent;color:var(--bad);border:1.5px solid var(--line);padding:7px 12px;font-size:.9rem}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.link{font:inherit;background:none;border:0;color:var(--brand);padding:6px;cursor:pointer;text-decoration:underline}
+input,select{width:100%;font:inherit;padding:12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);margin-bottom:12px}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.chips{display:flex;gap:8px;overflow-x:auto;margin:4px 0 14px;padding-bottom:4px}
+.chip{font:inherit;white-space:nowrap;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:8px 16px;border-radius:999px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--brand);color:var(--bi);border-color:var(--brand)}
+.login{text-align:center;padding-top:8vh}
+.logo{width:84px;height:84px;border-radius:24px;background:var(--brand);color:var(--bi);display:grid;place-items:center;font-size:2.4rem;margin:0 auto 10px}
+.login input{text-align:left}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 6px;text-align:center}
+.stat b{display:block;font-size:1.05rem}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center}
+.cal span.h{font-size:.78rem;color:var(--mute)}
+.day{font:inherit;aspect-ratio:1;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;padding:0}
+.day[aria-pressed="true"]{background:var(--brand);color:var(--bi);border-color:var(--brand)}
+.day:disabled{opacity:.3;cursor:not-allowed}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.slot{font:inherit;padding:11px 0;border-radius:12px;border:1.5px solid var(--line);background:var(--slot);color:var(--ink);cursor:pointer}
+.slot[aria-pressed="true"]{background:var(--brand);color:var(--bi);border-color:var(--brand)}
+.slot:disabled{opacity:.4;text-decoration:line-through;cursor:not-allowed}
+.sel{font-weight:600;margin:14px 0;text-align:center}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);z-index:10}
+.bar div{max-width:480px;margin:0 auto;display:flex}
+.bar button{flex:1;font:inherit;background:none;border:0;color:var(--mute);padding:13px 0;cursor:pointer}
+.bar button[aria-current="page"]{color:var(--brand);font-weight:800}
+.empty{text-align:center;color:var(--mute);padding:34px 12px;border:1.5px dashed var(--line);border-radius:16px}
+.err{color:var(--bad);min-height:1.3em;font-size:.92rem;margin:-4px 0 8px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:12px;display:none;z-index:30;text-align:center}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+var DOCS=[
+{id:1,n:"Dr. Ali",s:"Dil (Heart)",k:"Dil",fee:1500,exp:10,r:4.8,t:"10am - 4pm"},
+{id:2,n:"Dr. Sara",s:"Skin",k:"Skin",fee:1200,exp:7,r:4.6,t:"10am - 4pm"},
+{id:3,n:"Dr. Ahmed",s:"Aankh (Eye)",k:"Aankh",fee:1000,exp:9,r:4.7,t:"10am - 4pm"},
+{id:4,n:"Dr. Fatima",s:"Bachon (Children)",k:"Bachon",fee:1300,exp:8,r:4.9,t:"10am - 4pm"}];
+var SLOTS=["10:00","11:00","12:00","2:00","3:00","4:00"];
+var MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+var MFULL=["January","February","March","April","May","June","July","August","September","October","November","December"];
+var KEY="docbook_v1",UKEY="docbook_user";
+var mem={appts:[],user:null};
+var S={screen:"login",stack:[],spec:"All",q:"",doc:null,date:null,time:null,off:0,tab:"up",signup:false,err:""};
+var $=function(i){return document.getElementById(i)};
+function ld(k,d){try{var r=localStorage.getItem(k);return r?JSON.parse(r):d}catch(e){return d}}
+function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function appts(){var a=ld(KEY,null);return a||mem.appts}
+function setAppts(a){mem.appts=a;sv(KEY,a)}
+function user(){return ld(UKEY,null)||mem.user}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function toast(t){var e=$("toast");e.textContent=t;e.style.display="block";setTimeout(function(){e.style.display="none"},2400)}
+function ini(n){return n.replace("Dr. ","").slice(0,2).toUpperCase()}
+function iso(y,m,d){return y+"-"+String(m+1).padStart(2,"0")+"-"+String(d).padStart(2,"0")}
+function todayISO(){var t=new Date();return iso(t.getFullYear(),t.getMonth(),t.getDate())}
+function pretty(d){var p=d.split("-");return (+p[2])+" "+MON[+p[1]-1]}
+function key(a){var h=+a.time.split(":")[0];if(h<9)h+=12;return a.date+"T"+String(h).padStart(2,"0")}
+function go(s){S.stack.push(S.screen);S.screen=s;S.err="";draw();window.scrollTo(0,0)}
+function back(){S.screen=S.stack.pop()||"home";draw()}
+function tab(s){S.stack=[];S.screen=s;S.err="";draw();window.scrollTo(0,0)}
+function docCard(d){return '<div class="card docrow"><div class="av">'+ini(d.n)+'</div><div class="grow"><b>'+d.n+'</b><div class="mute">'+d.s+'</div><div class="mute">Rs. '+d.fee+'</div></div><button class="btn sm" data-a="view" data-id="'+d.id+'">View</button></div>'}
+function nav(){var c=function(s){return S.screen===s?' aria-current="page"':""};return '<div class="bar"><div><button data-a="tab" data-s="home"'+c("home")+'>Home</button><button data-a="tab" data-s="appts"'+c("appts")+'>Appts</button><button data-a="tab" data-s="me"'+c("me")+'>Profile</button></div></div>'}
+function head(t,b){return '<div class="top">'+(b===false?"":'<button class="back" data-a="back" aria-label="Back">&lsaquo;</button>')+'<h2>'+t+'</h2></div>'}
+
+function vLogin(){return '<div class="login"><div class="logo">&#129658;</div><h1>DocBook</h1><p class="mute" style="margin:4px 0 22px">Doctor dhoondein, time slot book karein.</p>'+(S.signup?'<input id="iN" placeholder="Aap ka naam" autocomplete="name">':"")+'<input id="iE" placeholder="Email / Phone" autocomplete="username"><input id="iP" type="password" placeholder="Password" autocomplete="current-password"><div class="err" role="alert">'+S.err+'</div><button class="btn full" data-a="login">'+(S.signup?"Signup":"Login")+'</button><p><button class="link" data-a="forgot">Forgot password?</button></p><p class="mute">'+(S.signup?"Pehle se account hai?":"Naya account?")+' <button class="link" data-a="tog">'+(S.signup?"Login":"Signup")+'</button></p></div>'}
+function vHome(){var u=user(),q=S.q.toLowerCase();var l=DOCS.filter(function(d){return !q||(d.n+d.s).toLowerCase().indexOf(q)>-1});
+return '<h2 style="font-size:1.4rem">Assalam o Alaikum, '+esc(u?u.name:"Patient")+'</h2><p class="mute" style="margin:2px 0 14px">Aaj kis doctor se milna hai?</p><input id="iQ" placeholder="Search doctor..." value="'+esc(S.q)+'"><div class="chips">'+["Dil","Aankh","Bachon","Skin"].map(function(k){return '<button class="chip" data-a="cat" data-k="'+k+'">'+k+'</button>'}).join("")+'</div><h3 style="margin-bottom:10px">Top Doctors</h3>'+(l.length?l.map(docCard).join(""):'<div class="empty">Koi doctor nahi mila. Doosra naam try karein.</div>')+nav()}
+function vList(){var l=DOCS.filter(function(d){return S.spec==="All"||d.k===S.spec});
+return head("Doctor List")+'<select id="iS" aria-label="Specialty filter"><option value="All">Filter: Specialty (All)</option>'+DOCS.map(function(d){return '<option value="'+d.k+'"'+(S.spec===d.k?" selected":"")+'>'+d.s+'</option>'}).join("")+'</select>'+l.map(docCard).join("")+nav()}
+function vDoc(){var d=S.doc;return head("Doctor Profile")+'<div style="text-align:center"><div class="av big">'+ini(d.n)+'</div><h2>'+d.n+'</h2><div class="mute">'+d.s+' Specialist</div></div><div class="stats"><div class="stat"><b>'+d.exp+' saal</b><span class="mute">Experience</span></div><div class="stat"><b>Rs. '+d.fee+'</b><span class="mute">Fees</span></div><div class="stat"><b>'+d.r+'</b><span class="mute">Rating</span></div></div><div class="card"><b>About</b><p class="mute" style="margin:6px 0 0">Timing: '+d.t+'</p></div><button class="btn full" data-a="book">Book Appointment</button>'}
+function taken(){return appts().filter(function(a){return a.docId===S.doc.id&&a.date===S.date}).map(function(a){return a.time})}
+function vBook(){var d=S.doc,now=new Date(),first=new Date(now.getFullYear(),now.getMonth()+S.off,1),y=first.getFullYear(),m=first.getMonth(),n=new Date(y,m+1,0).getDate(),pad=first.getDay(),t=todayISO(),c="";
+for(var i=0;i<pad;i++)c+="<span></span>";
+for(var x=1;x<=n;x++){var v=iso(y,m,x);c+='<button class="day" data-a="day" data-d="'+v+'" aria-pressed="'+(S.date===v)+'"'+(v<t?" disabled":"")+'>'+x+'</button>'}
+var tk=S.date?taken():[];
+return head("Booking")+'<p class="mute" style="margin:-6px 0 12px">'+d.n+' - '+d.s+'</p><div class="card"><div class="row" style="margin-bottom:10px"><button class="back" data-a="mo" data-o="-1"'+(S.off<1?" disabled":"")+' aria-label="Pichla mahina">&lsaquo;</button><b>'+MFULL[m]+' '+y+'</b><button class="back" data-a="mo" data-o="1" aria-label="Agla mahina">&rsaquo;</button></div><div class="cal">'+["S","M","T","W","T","F","S"].map(function(w){return '<span class="h">'+w+'</span>'}).join("")+c+'</div></div><b>Time slot chunein</b><div class="slots" style="margin-top:8px">'+SLOTS.map(function(s){return '<button class="slot" data-a="slot" data-t="'+s+'" aria-pressed="'+(S.time===s)+'"'+((!S.date||tk.indexOf(s)>-1)?" disabled":"")+'>'+s+'</button>'}).join("")+'</div><div class="sel">'+(S.date&&S.time?"Selected: "+pretty(S.date)+", "+S.time:(S.date?"Selected: "+pretty(S.date)+" - ab time chunein":"Pehle date chunein"))+'</div><button class="btn full" data-a="confirm"'+(S.date&&S.time?"":" disabled")+'>Confirm</button>'}
+function vAppts(){var t=todayISO(),all=appts().slice().sort(function(a,b){return key(a).localeCompare(key(b))}),up=S.tab==="up",l=all.filter(function(a){return up?a.date>=t:a.date<t});if(!up)l.reverse();
+return head("My Appointments",false)+'<div class="chips"><button class="chip" data-a="tb" data-t="up" aria-pressed="'+up+'">Upcoming</button><button class="chip" data-a="tb" data-t="past" aria-pressed="'+!up+'">Past</button></div>'+(l.length?l.map(function(a){return '<div class="card docrow"><div class="av">'+ini(a.doc)+'</div><div class="grow"><b>'+a.doc+'</b><div class="ok">'+pretty(a.date)+', '+a.time+'</div><div class="mute">'+a.spec+'</div></div>'+(up?'<button class="btn ghost" data-a="cancel" data-id="'+a.id+'">Cancel</button>':"")+'</div>'}).join(""):'<div class="empty">'+(up?"Abhi koi upcoming appointment nahi. Home se doctor chunein.":"Koi purani appointment nahi.")+'</div>')+nav()}
+function vMe(){var u=user();return head("Profile",false)+'<div class="card" style="text-align:center"><div class="av big">'+ini(u?u.name:"P")+'</div><h3>'+esc(u?u.name:"Patient")+'</h3><div class="mute">'+esc(u?u.id:"")+'</div></div><button class="btn full" data-a="logout">Logout</button>'+nav()}
+function draw(){var v={login:vLogin,home:vHome,list:vList,doc:vDoc,book:vBook,appts:vAppts,me:vMe}[S.screen];$("app").innerHTML=v();
+var q=$("iQ");if(q){q.oninput=function(){S.q=q.value;var p=q.selectionStart;draw();var n=$("iQ");n.focus();n.setSelectionRange(p,p)}}
+var s=$("iS");if(s)s.onchange=function(){S.spec=s.value;draw()}}
+$("app").onclick=function(e){var b=e.target.closest("[data-a]");if(!b||b.disabled)return;var a=b.dataset.a,d=b.dataset;
+if(a==="back")back();
+else if(a==="tab")tab(d.s);
+else if(a==="tog"){S.signup=!S.signup;S.err="";draw()}
+else if(a==="forgot")toast("Password reset abhi demo mein available nahi hai.");
+else if(a==="login"){var em=$("iE").value.trim(),pw=$("iP").value,nm=S.signup?$("iN").value.trim():"";
+ if(S.signup&&nm.length<2){S.err="Apna naam likhein.";draw();return}
+ if(em.length<3){S.err="Email ya phone number likhein.";draw();return}
+ if(pw.length<4){S.err="Password kam az kam 4 harf ka ho.";draw();return}
+ var old=user(),name=nm||(old&&old.id===em?old.name:em.split("@")[0]),u={id:em,name:name.charAt(0).toUpperCase()+name.slice(1)};mem.user=u;sv(UKEY,u);S.stack=[];S.screen="home";S.err="";draw()}
+else if(a==="logout"){try{localStorage.removeItem(UKEY)}catch(x){}mem.user=null;S.stack=[];S.screen="login";draw()}
+else if(a==="cat"){S.spec=d.k;go("list")}
+else if(a==="view"){S.doc=DOCS.filter(function(x){return x.id==+d.id})[0];go("doc")}
+else if(a==="book"){S.date=null;S.time=null;S.off=0;go("book")}
+else if(a==="mo"){S.off=Math.max(0,S.off+(+d.o));S.date=null;S.time=null;draw()}
+else if(a==="day"){S.date=d.d;S.time=null;draw()}
+else if(a==="slot"){S.time=d.t;draw()}
+else if(a==="confirm"){var l=appts();
+ if(l.some(function(x){return x.docId===S.doc.id&&x.date===S.date&&x.time===S.time})){S.time=null;draw();toast("Yeh slot pehle book ho chuka hai.");return}
+ l.push({id:Date.now(),docId:S.doc.id,doc:S.doc.n,spec:S.doc.s,date:S.date,time:S.time});setAppts(l);S.tab="up";S.stack=[];S.screen="appts";draw();toast("Appointment confirm ho gayi")}
+else if(a==="tb"){S.tab=d.t;draw()}
+else if(a==="cancel"){if(b.dataset.armed!=="1"){b.dataset.armed="1";b.textContent="Pakka cancel?";return}
+ setAppts(appts().filter(function(x){return String(x.id)!==d.id}));draw();toast("Appointment cancel ho gayi")}
+};
+if(user()){S.screen="home"}
+draw();
+</script>
+</body>
+</html>
